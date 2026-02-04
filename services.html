@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Commerzio - AI E-Commerce Platform</title>
+    <meta name="description" content="Commerzio's professional services: conversion optimization, personalized interactions, intelligent fulfillment, and sales support.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6000;
+            --primary-light: #fff4ed;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
+            --bg-white: #ffffff;
+            --bg-light: #f9fafb;
+            --bg-subtle: #f3f4f6;
+            --border: #e5e7eb;
+            --border-light: #f3f4f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-white);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 64px;
+            width: auto;
+        }
+
+        .logo-mark {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-primary);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55500;
+        }
+
+        .btn-secondary {
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        /* Page Hero */
+        .page-hero {
+            padding: 140px 0 80px;
+            text-align: center;
+            background: var(--bg-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .page-hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .page-hero h1 em {
+            font-style: normal;
+            color: var(--primary);
+        }
+
+        .page-hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Section */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 580px;
+            margin: 0 auto 64px;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .section-desc {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .service-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 32px rgba(255, 96, 0, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--primary-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 26px;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .service-card > p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .service-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .service-features li::before {
+            content: "→";
+            color: var(--primary);
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* Process Section */
+        .process-section {
+            background: var(--bg-light);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 32px 20px;
+        }
+
+        .process-number {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .process-step h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .process-step p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Benefits */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .benefit-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .benefit-stat {
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .benefit-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .benefit-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Support Options */
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .support-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .support-card:hover {
+            border-color: var(--primary);
+        }
+
+        .support-card.featured {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .support-tier {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .support-card h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .support-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .support-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .support-features li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            padding: 80px 0;
+            background: var(--text-primary);
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .cta p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.7);
+            max-width: 440px;
+            margin: 0 auto 32px;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--text-primary);
+        }
+
+        .btn-white:hover {
+            background: var(--bg-light);
+        }
+
+        .btn-ghost-white {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-ghost-white:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Footer */
+        footer {
+            padding: 64px 0 32px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 16px 0 20px;
+            max-width: 260px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 8px;
+        }
+
+        .social-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--bg-subtle);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .footer-column h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .footer-copyright {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-legal a {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .footer-legal a:hover {
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .page-hero h1 { font-size: 40px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+            .support-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .page-hero { padding: 120px 0 60px; }
+            .page-hero h1 { font-size: 32px; }
+            .page-hero p { font-size: 16px; }
+            .section-title { font-size: 28px; }
+            .process-grid { grid-template-columns: 1fr; }
+            .benefits-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">
+                    <img src="images/commerzio.png" alt="Commerzio">
+                </a>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="product.html">Product</a></li>
+                        <li><a href="services.html" class="active">Services</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary">Get Started</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>Professional <em>Services</em></h1>
+            <p>Expert guidance and support to maximize your commerce success. From strategy to implementation, we're with you every step.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">What We Offer</div>
+                <h2 class="section-title">End-to-end commerce services</h2>
+                <p class="section-desc">Comprehensive services designed to accelerate your growth and optimize performance.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">&#128200;</div>
+                    <h3>Conversion Optimization</h3>
+                    <p>Data-driven strategies to increase conversion rates, reduce cart abandonment, and maximize revenue per visitor.</p>
+                    <ul class="service-features">
+                        <li>Conversion funnel analysis</li>
+                        <li>A/B testing strategy and execution</li>
+                        <li>Checkout optimization</li>
+                        <li>Landing page optimization</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">&#128172;</div>
+                    <h3>Personalized Interactions</h3>
+                    <p>Create meaningful customer connections through AI-powered personalization across all touchpoints.</p>
+                    <ul class="service-features">
+                        <li>Customer segmentation strategy</li>
+                        <li>Personalization rule configuration</li>
+                        <li>Email and notification optimization</li>
+                        <li>Recommendation engine tuning</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">&#128666;</div>
+                    <h3>Intelligent Fulfillment</h3>
+                    <p>Optimize your logistics and fulfillment operations for faster delivery and lower costs.</p>
+                    <ul class="service-features">
+                        <li>Fulfillment network design</li>
+                        <li>Inventory optimization</li>
+                        <li>Shipping strategy development</li>
+                        <li>Returns process optimization</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">&#128161;</div>
+                    <h3>Sales Enablement</h3>
+                    <p>Empower your sales team with tools and insights to close more deals and grow revenue.</p>
+                    <ul class="service-features">
+                        <li>Sales dashboard configuration</li>
+                        <li>Lead scoring implementation</li>
+                        <li>CRM integration services</li>
+                        <li>Sales process automation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Our Process</div>
+                <h2 class="section-title">How we work together</h2>
+                <p class="section-desc">A structured approach that delivers results predictably and efficiently.</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <h4>Discovery</h4>
+                    <p>We analyze your current state, goals, and challenges to understand your unique needs.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <h4>Strategy</h4>
+                    <p>We develop a tailored roadmap with clear milestones and measurable objectives.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <h4>Implementation</h4>
+                    <p>Our experts execute the plan with precision, keeping you informed throughout.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">4</div>
+                    <h4>Optimization</h4>
+                    <p>We continuously monitor, test, and optimize to maximize your results.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Results</div>
+                <h2 class="section-title">Measurable impact</h2>
+                <p class="section-desc">Our clients see significant improvements across key metrics.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-stat">+40%</div>
+                    <div class="benefit-label">Average Conversion Lift</div>
+                    <div class="benefit-desc">Through data-driven optimization and personalization strategies.</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-stat">-25%</div>
+                    <div class="benefit-label">Cart Abandonment</div>
+                    <div class="benefit-desc">Optimized checkout flows and recovery campaigns.</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-stat">+60%</div>
+                    <div class="benefit-label">Customer Engagement</div>
+                    <div class="benefit-desc">Personalized experiences that resonate with customers.</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-stat">2x</div>
+                    <div class="benefit-label">Faster Implementation</div>
+                    <div class="benefit-desc">Accelerated time-to-value with our proven methodologies.</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-stat">-30%</div>
+                    <div class="benefit-label">Fulfillment Costs</div>
+                    <div class="benefit-desc">Optimized logistics and inventory management.</div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-stat">99.9%</div>
+                    <div class="benefit-label">Platform Uptime</div>
+                    <div class="benefit-desc">Enterprise-grade reliability for your business.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Support Plans</div>
+                <h2 class="section-title">Choose your level of support</h2>
+                <p class="section-desc">Flexible support options to match your business needs.</p>
+            </div>
+            <div class="support-grid">
+                <div class="support-card">
+                    <div class="support-tier">Standard</div>
+                    <h4>Essential Support</h4>
+                    <ul class="support-features">
+                        <li>Email support (24-48h response)</li>
+                        <li>Knowledge base access</li>
+                        <li>Community forum access</li>
+                        <li>Quarterly business reviews</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-secondary">Learn More</a>
+                </div>
+                <div class="support-card featured">
+                    <div class="support-tier">Professional</div>
+                    <h4>Priority Support</h4>
+                    <ul class="support-features">
+                        <li>Priority email & chat (4h response)</li>
+                        <li>Dedicated success manager</li>
+                        <li>Monthly optimization calls</li>
+                        <li>Custom training sessions</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary">Get Started</a>
+                </div>
+                <div class="support-card">
+                    <div class="support-tier">Enterprise</div>
+                    <h4>White Glove Service</h4>
+                    <ul class="support-features">
+                        <li>24/7 phone & Slack support</li>
+                        <li>Dedicated technical team</li>
+                        <li>Weekly strategy sessions</li>
+                        <li>Custom SLA guarantees</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-secondary">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to accelerate your growth?</h2>
+            <p>Let's discuss how our services can help you achieve your commerce goals.</p>
+            <div class="cta-actions">
+                <a href="contact.html" class="btn btn-white">Schedule Consultation</a>
+                <a href="contact.html" class="btn btn-ghost-white">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="images/commerzio.png" alt="Commerzio">
+                    </a>
+                    <p>AI-powered e-commerce platform for hyper-personalization, omnichannel commerce, and intelligent fulfillment.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">X</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="product.html">Features</a></li>
+                        <li><a href="product.html">Integrations</a></li>
+                        <li><a href="product.html">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="services.html">Services</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2025 Commerzio. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
