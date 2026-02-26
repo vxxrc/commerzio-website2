@@ -217,7 +217,7 @@
             margin-bottom: 6px;
         }
 
-        .metric-value span {
+        .metric-value .suffix {
             color: var(--primary);
         }
 
@@ -694,6 +694,130 @@
             .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
         }
 
+        /* ── Tech / AI Hero ────────────────────────────────── */
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1);   opacity: 1; }
+            50%       { transform: scale(2.2); opacity: 0.35; }
+        }
+        @keyframes scan-sweep {
+            0%         { top: 0%;   opacity: 0; }
+            4%         { opacity: 0.7; }
+            96%        { opacity: 0.4; }
+            100%       { top: 100%; opacity: 0; }
+        }
+        @keyframes hero-float {
+            0%, 100% { transform: translateY(0px); }
+            50%      { transform: translateY(-9px); }
+        }
+        @keyframes badge-glow {
+            0%, 100% { box-shadow: 0 0 16px rgba(255,96,0,0.15); }
+            50%      { box-shadow: 0 0 28px rgba(255,96,0,0.30); }
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -5%, rgba(255,96,0,0.07) 0%, transparent 65%),
+                #ffffff;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(255,96,0,0.13) 1px, transparent 1px);
+            background-size: 28px 28px;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 110% 55% at 50% 0%,
+                rgba(255,255,255,1) 0%, rgba(255,255,255,0.82) 55%, transparent 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .hero .container { position: relative; z-index: 2; }
+
+        .hero-scan {
+            position: absolute; left: 0; right: 0; top: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,96,0,0.55) 30%, rgba(255,96,0,0.55) 70%, transparent);
+            animation: scan-sweep 6s linear infinite;
+            z-index: 3; pointer-events: none;
+        }
+        .hero-badge {
+            animation: badge-glow 3s ease-in-out infinite;
+        }
+        .hero-badge span { animation: pulse-dot 2.5s ease-in-out infinite; }
+        .hero-image-wrapper { animation: hero-float 7s ease-in-out infinite; }
+
+        /* ── Scroll fade-in ────────────────────────────────── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        .features-grid .fade-in:nth-child(1) { transition-delay: 0s; }
+        .features-grid .fade-in:nth-child(2) { transition-delay: 0.08s; }
+        .features-grid .fade-in:nth-child(3) { transition-delay: 0.16s; }
+        .features-grid .fade-in:nth-child(4) { transition-delay: 0.24s; }
+        .features-grid .fade-in:nth-child(5) { transition-delay: 0.32s; }
+        .features-grid .fade-in:nth-child(6) { transition-delay: 0.40s; }
+        .stats-grid    .fade-in:nth-child(2) { transition-delay: 0.10s; }
+        .stats-grid    .fade-in:nth-child(3) { transition-delay: 0.20s; }
+        .stats-grid    .fade-in:nth-child(4) { transition-delay: 0.30s; }
+        .testimonials-grid .fade-in:nth-child(2) { transition-delay: 0.12s; }
+        .platform-list .fade-in:nth-child(2) { transition-delay: 0.10s; }
+        .platform-list .fade-in:nth-child(3) { transition-delay: 0.20s; }
+
+        /* ── Enhanced hover states ─────────────────────────── */
+        .feature-card {
+            transform: translateY(0);
+            transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), border-color 0.3s, box-shadow 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 44px rgba(255,96,0,0.13);
+        }
+        .feature-icon { transition: transform 0.3s ease; }
+        .feature-card:hover .feature-icon { transform: scale(1.12) rotate(-4deg); }
+
+        .stat-card { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(255,96,0,0.12);
+            border-color: rgba(255,96,0,0.3);
+        }
+        .testimonial { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+        .testimonial:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255,96,0,0.22);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.07);
+        }
+        .platform-item { transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease; }
+        .platform-item:hover { transform: translateX(6px); }
+
+        /* ── Section gradient separators ───────────────────── */
+        .features-section {
+            background: linear-gradient(180deg, #f3f4f6 0%, #f9fafb 60%, #ffffff 100%);
+            border-top: 1px solid rgba(255,96,0,0.07);
+            border-bottom: 1px solid rgba(255,96,0,0.04);
+        }
+        .stats-section {
+            background: linear-gradient(135deg, #fff8f3 0%, #f9fafb 45%, #fdf3ec 100%);
+            border-top: 1px solid rgba(255,96,0,0.09);
+            border-bottom: 1px solid rgba(255,96,0,0.09);
+        }
+        .clients {
+            background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+        }
+
         @media (max-width: 768px) {
             .nav-links { display: none; }
             .hero { padding: 120px 0 60px; }
@@ -729,6 +853,7 @@
     </header>
 
     <section class="hero">
+        <div class="hero-scan"></div>
         <div class="container">
             <div class="hero-badge">
                 <span></span>
@@ -745,15 +870,15 @@
             </div>
             <div class="hero-metrics">
                 <div class="metric">
-                    <div class="metric-value">40<span>%</span></div>
+                    <div class="metric-value" data-target="40" data-float="0"><span class="num">40</span><span class="suffix">%</span></div>
                     <div class="metric-label">Conversion Lift</div>
                 </div>
                 <div class="metric">
-                    <div class="metric-value">3<span>x</span></div>
+                    <div class="metric-value" data-target="3" data-float="0"><span class="num">3</span><span class="suffix">x</span></div>
                     <div class="metric-label">Faster Launch</div>
                 </div>
                 <div class="metric">
-                    <div class="metric-value">99.9<span>%</span></div>
+                    <div class="metric-value" data-target="99.9" data-float="1"><span class="num">99.9</span><span class="suffix">%</span></div>
                     <div class="metric-label">Uptime SLA</div>
                 </div>
             </div>
@@ -1029,19 +1154,19 @@
         <div class="container">
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-number">500+</div>
+                    <div class="stat-number" data-target="500" data-suffix="+" data-prefix="">500+</div>
                     <div class="stat-text">Enterprise Clients</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">$2B+</div>
+                    <div class="stat-number" data-target="2" data-suffix="B+" data-prefix="$">$2B+</div>
                     <div class="stat-text">GMV Processed</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">50M+</div>
+                    <div class="stat-number" data-target="50" data-suffix="M+" data-prefix="">50M+</div>
                     <div class="stat-text">Orders Fulfilled</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">15+</div>
+                    <div class="stat-number" data-target="15" data-suffix="+" data-prefix="">15+</div>
                     <div class="stat-text">Countries</div>
                 </div>
             </div>
@@ -1144,5 +1269,62 @@
             </div>
         </div>
     </footer>
+    <script>
+    // ── Scroll fade-in ──────────────────────────────────────────────────────
+    const fadeObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('visible'); fadeObserver.unobserve(e.target); }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(
+        '.feature-card, .stat-card, .testimonial, .platform-item, .section-header, .platform-visual'
+    ).forEach(el => { el.classList.add('fade-in'); fadeObserver.observe(el); });
+
+    // ── Counter animation ───────────────────────────────────────────────────
+    function countUp(el, target, suffix, prefix, isFloat, duration) {
+        duration = duration || 1700;
+        const start = performance.now();
+        (function tick(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const v = target * eased;
+            el.textContent = prefix + (isFloat ? v.toFixed(1) : Math.round(v).toLocaleString()) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+        })(start);
+    }
+
+    // Hero metric counters (.num span inside .metric-value)
+    const metricObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (!e.isIntersecting || e.target.dataset.done) return;
+            e.target.dataset.done = '1';
+            const numEl   = e.target.querySelector('.num');
+            if (!numEl) return;
+            const target  = parseFloat(e.target.dataset.target);
+            const isFloat = e.target.dataset.float === '1';
+            const dur = 1600;
+            const start = performance.now();
+            (function tick(now) {
+                const p   = Math.min((now - start) / dur, 1);
+                const val = target * (1 - Math.pow(1 - p, 3));
+                numEl.textContent = isFloat ? val.toFixed(1) : Math.round(val);
+                if (p < 1) requestAnimationFrame(tick);
+            })(start);
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.metric-value[data-target]').forEach(el => metricObserver.observe(el));
+
+    // Stat card counters
+    const statObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (!e.isIntersecting || e.target.dataset.done) return;
+            e.target.dataset.done = '1';
+            const { target, suffix, prefix } = e.target.dataset;
+            countUp(e.target, parseFloat(target), suffix || '', prefix || '', false);
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-number[data-target]').forEach(el => statObserver.observe(el));
+    </script>
 </body>
 </html>
